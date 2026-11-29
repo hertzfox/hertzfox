@@ -1,0 +1,15 @@
+FROM python:3.14-slim-trixie
+
+ENV PYTHONUNBUFFERED=1
+
+RUN useradd --create-home app
+
+WORKDIR /app
+
+# deps go in before the code, so editing code doesn't trigger a full reinstall
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY . .
+
+USER app

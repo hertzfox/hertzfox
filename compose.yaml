@@ -21,3 +21,16 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+  app:
+    build: ./app
+    restart: unless-stopped
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
+      DJANGO_DEBUG: ${DJANGO_DEBUG}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS}
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"

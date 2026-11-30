@@ -1,12 +1,22 @@
 services:
   web:
-    image: nginx:alpine
+    image: nginx:1.31.10-alpine
     restart: unless-stopped
     volumes:
       - ./site:/usr/share/nginx/html:ro
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   tunnel:
-    image: cloudflare/cloudflared:latest
+    image: cloudflare/cloudflared:2026.11.2
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     env_file: .env
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"

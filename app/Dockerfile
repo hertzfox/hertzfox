@@ -1,4 +1,4 @@
-FROM python:3.14-slim-trixie
+FROM python:3.14.10-slim-trixie
 
 ENV PYTHONUNBUFFERED=1
 

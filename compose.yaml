@@ -34,3 +34,27 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
+
+  db:
+    image: postgis/postgis:19-3.7
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hertzfox
+      POSTGRES_USER: hertzfox
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "hertzfox", "-d", "hertzfox"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  pgdata:
+  

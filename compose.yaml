@@ -14,7 +14,8 @@ services:
     image: cloudflare/cloudflared:2026.11.2
     restart: unless-stopped
     command: tunnel --no-autoupdate run
-    env_file: .env
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
     logging:
       driver: local
       options:

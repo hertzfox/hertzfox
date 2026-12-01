@@ -1,3 +1,22 @@
+x-django: &django
+  build: ./app
+  restart: unless-stopped
+  environment:
+    DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
+    DJANGO_DEBUG: ${DJANGO_DEBUG}
+    DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS}
+    POSTGRES_DB: hertzfox
+    POSTGRES_USER: hertzfox
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  depends_on:
+    db:
+      condition: service_healthy
+  logging:
+    driver: local
+    options:
+      max-size: "10m"
+      max-file: "3"
+
 services:
   web:
     image: nginx:1.31.10-alpine
@@ -26,25 +45,13 @@ services:
         max-file: "3"
 
   app:
-    build: ./app
-    restart: unless-stopped
-    environment:
-      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY}
-      DJANGO_DEBUG: ${DJANGO_DEBUG}
-      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS}
-      POSTGRES_DB: hertzfox
-      POSTGRES_USER: hertzfox
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    <<: *django
     volumes:
       - static:/app/staticfiles
-    depends_on:
-      db:
-        condition: service_healthy
-    logging:
-      driver: local
-      options:
-        max-size: "10m"
-        max-file: "3"
+
+  worker:
+    <<: *django
+    command: python manage.py run_worker
 
   db:
     image: postgis/postgis:19-3.7

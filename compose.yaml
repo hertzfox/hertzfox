@@ -53,6 +53,14 @@ services:
     <<: *django
     command: python manage.py run_worker
 
+  test:
+    <<: *django
+    build:
+      context: ./app
+      target: test
+    restart: "no"
+    profiles: [test]
+
   db:
     image: postgis/postgis:19-3.7
     restart: unless-stopped

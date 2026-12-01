@@ -1,4 +1,4 @@
-FROM python:3.14.10-slim-trixie
+FROM python:3.14.10-slim-trixie AS base
 
 ENV PYTHONUNBUFFERED=1
 
@@ -9,6 +9,16 @@ WORKDIR /app
 # deps go in before the code, so editing code doesn't trigger a full reinstall
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+
+FROM base AS test
+
+COPY requirements-dev.txt .
+RUN pip install --no-cache-dir -r requirements-dev.txt
+COPY . .
+USER app
+CMD ["pytest"]
+
+FROM base
 
 COPY . .
 RUN mkdir -p staticfiles && chown app staticfiles

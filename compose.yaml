@@ -61,6 +61,13 @@ services:
     restart: "no"
     profiles: [test]
 
+  loadtest:
+    image: locustio/locust:2.48.0
+    working_dir: /mnt/locust
+    volumes:
+      - ./loadtest:/mnt/locust:ro
+    profiles: [loadtest]
+
   db:
     image: postgis/postgis:19-3.7
     restart: unless-stopped

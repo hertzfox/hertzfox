@@ -4,37 +4,41 @@ An open guide to radio frequencies, built like Wikipedia, at [hertzfox.com](http
 
 The project is in its early stages. The infrastructure comes first, so the live site shows a placeholder for now.
 
+## How it runs
+
 Everything runs in Docker Compose:
 
- **web**: nginx serves static files and passes everything else to the app
- **app**: Django served by gunicorn
- **worker**: the same image running scheduled jobs
- **db**: PostgreSQL 19 with PostGIS
- **tunnel**: cloudflared, which connects the site to Cloudflare
+- **web**: nginx serves static files and passes everything else to the app
+- **app**: Django served by gunicorn
+- **worker**: the same image running scheduled jobs
+- **db**: PostgreSQL 19 with PostGIS
+- **tunnel**: cloudflared, which connects the site to Cloudflare
 
-If you intend to run it you need Docker with the Compose plugin and a Cloudflare Tunnel token
+## Running it
 
-First Create a `.env` file next to `compose.yaml`:
+If you intend to run it, you need Docker with the Compose plugin and a Cloudflare Tunnel token.
 
-   | Variable | What it is |
-   | --- | --- |
-   | `TUNNEL_TOKEN` | Your Cloudflare Tunnel's token |
-   | `DJANGO_SECRET_KEY` | A long random string |
-   | `DJANGO_DEBUG` | `0`, or `1` while developing |
-   | `DJANGO_ALLOWED_HOSTS` | Your hostnames, separated by commas |
-   | `POSTGRES_PASSWORD` | A long random string |
+First, create a `.env` file next to `compose.yaml`:
+
+| Variable | What it is |
+| --- | --- |
+| `TUNNEL_TOKEN` | Your Cloudflare Tunnel's token |
+| `DJANGO_SECRET_KEY` | A long random string |
+| `DJANGO_DEBUG` | `0`, or `1` while developing |
+| `DJANGO_ALLOWED_HOSTS` | Your hostnames, separated by commas |
+| `POSTGRES_PASSWORD` | A long random string |
 
 Then build, set up the database and start:
 
-   ```bash
-   docker compose build
-   docker compose run --rm app python manage.py migrate
-   docker compose up -d
-   ```
+```bash
+docker compose build
+docker compose run --rm app python manage.py migrate
+docker compose up -d
+```
 
 In Cloudflare, point your tunnel's public hostname to `http://web:80`.
 
-Tests
+## Tests
 
 ```bash
 docker compose run --rm --build test
@@ -42,10 +46,10 @@ docker compose run --rm --build test
 
 GitHub Actions runs the same command on every push. A Locust load test lives in `loadtest/`.
 
-Security
+## Security
 
 Please report security problems by email, as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
-License
+## License
 
 The code is licensed under the [GNU Affero General Public License v3.0](LICENSE). Listener reports will be published as open data under the Open Database License (ODbL).

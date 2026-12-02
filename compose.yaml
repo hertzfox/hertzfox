@@ -26,6 +26,11 @@ services:
       - static:/srv/static:ro
     depends_on:
       - app
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 128M
     logging:
       driver: local
       options:
@@ -38,6 +43,11 @@ services:
     command: tunnel --no-autoupdate run
     environment:
       TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 256M
     logging:
       driver: local
       options:
@@ -48,10 +58,20 @@ services:
     <<: *django
     volumes:
       - static:/app/staticfiles
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: 512M
 
   worker:
     <<: *django
     command: python manage.py run_worker
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 512M
 
   test:
     <<: *django
@@ -82,6 +102,11 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1G
     logging:
       driver: local
       options:

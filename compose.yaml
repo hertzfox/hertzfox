@@ -19,7 +19,7 @@ x-django: &django
 
 services:
   web:
-    image: nginx:1.31.10-alpine
+    image: nginx:1.31.10-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
     restart: unless-stopped
     volumes:
       - ./nginx:/etc/nginx/conf.d:ro
@@ -38,7 +38,7 @@ services:
         max-file: "3"
 
   tunnel:
-    image: cloudflare/cloudflared:2026.11.2
+    image: cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6
     restart: unless-stopped
     command: tunnel --no-autoupdate run
     environment:
@@ -82,14 +82,14 @@ services:
     profiles: [test]
 
   loadtest:
-    image: locustio/locust:2.48.0
+    image: locustio/locust:2.48.0@sha256:9dd87640cce4fb863828f2a0c743edc8165ad5e13a1690f7ba2a71fc4c9e1081
     working_dir: /mnt/locust
     volumes:
       - ./loadtest:/mnt/locust:ro
     profiles: [loadtest]
 
   db:
-    image: postgis/postgis:19-3.7
+    image: postgis/postgis:19-3.7@sha256:fb3b0686833282d392a6af200c6c5234ed2d671ef372fa245106ec39b5c95945
     restart: unless-stopped
     environment:
       POSTGRES_DB: hertzfox

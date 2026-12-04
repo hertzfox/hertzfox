@@ -1,0 +1,50 @@
+version: 2
+updates:
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 6 1,15 * *"
+      timezone: Asia/Jerusalem
+    ignore:
+      - dependency-name: postgis/postgis
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
+    groups:
+      images:
+        patterns: ["*"]
+        exclude-patterns: ["postgis/postgis"]
+
+  - package-ecosystem: docker
+    directory: /app
+    schedule:
+      interval: cron
+      cronjob: "0 6 1,15 * *"
+      timezone: Asia/Jerusalem
+    ignore:
+      - dependency-name: python
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+
+  - package-ecosystem: pip
+    directory: /app
+    schedule:
+      interval: cron
+      cronjob: "0 6 1,15 * *"
+      timezone: Asia/Jerusalem
+    groups:
+      python-packages:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: cron
+      cronjob: "0 6 1,15 * *"
+      timezone: Asia/Jerusalem
+    groups:
+      actions:
+        patterns: ["*"]
